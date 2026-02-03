@@ -10,7 +10,7 @@ wss.on('connection', (ws, req) => {
   ws.on('message', (rawData) => {
     const message = rawData.toString();
     wss.clients.forEach((client) => {
-      if (client !== ws && client.readyState === WebSocket.OPEN) {
+      if (client.readyState === WebSocket.OPEN) {
         client.send(`Server Broadcast: ${message}`);
       }
     });
